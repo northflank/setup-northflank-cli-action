@@ -1,0 +1,28 @@
+name: Setup Northflank CLI
+author: Northflank
+description: Install the Northflank CLI and log in with the workflow's GitHub OIDC token, without storing an API key.
+inputs:
+  workload-identity:
+    description: ID of the Northflank workload identity that trusts this workflow. Leave empty to only install the CLI.
+    required: false
+  version:
+    description: Northflank CLI version to install.
+    required: false
+    default: latest
+  api-host:
+    description: Host of the Northflank API.
+    required: false
+    default: https://api.northflank.com
+outputs:
+  token:
+    description: The Northflank API token. It is masked in logs.
+  expires-in:
+    description: Seconds until the token expires.
+
+runs:
+  using: node24
+  main: index.mjs
+
+branding:
+  icon: terminal
+  color: gray-dark
